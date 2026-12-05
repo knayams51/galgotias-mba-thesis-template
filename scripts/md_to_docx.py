@@ -15,6 +15,8 @@ from docx.shared import Inches, Pt
 from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_thesis import audit_docx, print_audit_report  # noqa: E402
+from citations import filter_references_for_section  # noqa: E402
 from common import clean_name_for_filename, get_repo_root, load_json  # noqa: E402
 from init_thesis_docx import initialize_docx  # noqa: E402
 
@@ -287,6 +289,14 @@ def compile_markdown_to_docx(
         else [k for k, _ in SECTION_KEYS]
     )
 
+    if chapter1_only and "CHAPTER 1: INTRODUCTION" in sections and "REFERENCES" in sections:
+        filtered_refs, unmatched = filter_references_for_section(
+            sections["CHAPTER 1: INTRODUCTION"], sections["REFERENCES"]
+        )
+        sections["REFERENCES"] = filtered_refs
+        if unmatched:
+            print(f"WARNING: Unmatched Chapter 1 in-text citations detected: {unmatched}")
+
     for key in target_keys:
         if key not in sections:
             continue
@@ -300,7 +310,8 @@ def compile_markdown_to_docx(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Compile a Markdown thesis draft into the official CDOE Word template.")
     parser.add_argument("--input", required=True, help="Path to Markdown draft (e.g. Drafts/Master_Thesis_Full.md).")
-    parser.add_argument("--chapter1-only", action="store_true", help="Compile standalone Phase 1 Chapter 1 DOCX.")
+    parser.add_argument("--chapter1-only", action="store_true", help="Compile standalone Phase 1 Chapter 1 DOCX (filters References to Chapter 1 only).")
+    parser.add_argument("--strict-citations", action="store_true", help="Exit with code 1 if post-compile citation audit finds any discrepancy.")
     parser.add_argument("--name", help="Override learner full name if student_profile.json is absent.")
     parser.add_argument("--guid", help="Override learner GUID if student_profile.json is absent.")
     parser.add_argument("--title", help="Override thesis title if student_profile.json is absent.")
@@ -331,6 +342,13 @@ def main() -> int:
 
     out_path = compile_markdown_to_docx(md_path, root, profile, course, chapter1_only=args.chapter1_only)
     print(f"Compiled Word thesis -> {out_path}")
+
+    scope = "chapter1" if args.chapter1_only else "full"
+    audit_report = audit_docx(out_path, root, scope=scope)
+    print_audit_report(audit_report)
+    if args.strict_citations and not audit_report["citation_audit"]["passed"]:
+        print("STRICT CITATION AUDIT FAILED: Fix discrepancies above and re-run.", file=sys.stderr)
+        return 1
     return 0
 
 

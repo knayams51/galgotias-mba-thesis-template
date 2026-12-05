@@ -12,12 +12,12 @@ You only need **one starting input**: **your approved Semester 3 Final Synopsis*
 No local coding setup needed to draft!
 1. In **Gemini**, connect **`knayams51/galgotias-mba-thesis-template`** as GitHub context and attach **only your approved Final Synopsis** (`.docx` or `.pdf`).
 2. Paste this **Gemini Tasks Starter Prompt**:
-   > *"Read `AGENTS.md`, `THESIS_GUIDE.md`, `config/course_config.json`, and `Common_Inputs_MD/` in the connected GitHub repo, plus my attached Final Synopsis. Follow the Full-Thesis-First Coherence Protocol in Web Mode (no terminal): (1) auto-extract all learner, guide, objective, and methodology details from my synopsis and list only any missing fields (like city), (2) synthesize the coherent end-to-end Chapters 1–5 Master Thesis plan (and for a literature study: verified APA 7th corpus + Appendix A matrix; for a data-based study: Appendix A questionnaire/schema, dataset generation/analysis plan, and Chapter 4 statistical results), and (3) output my ready-to-send Phase 1 Guide Email + standalone Chapter 1 (`1.1–1.8` + Chapter 1 References) first, followed by the complete `md_to_docx.py`-formatted Markdown for Chapters 2–5, Executive Summary, References, and Appendices."*
-3. *(Optional Word export)* Save Gemini's full Markdown output to `Drafts/Master_Thesis_Full.md` locally and compile straight into the official CDOE Word template:
+   > *"Read `AGENTS.md`, `THESIS_GUIDE.md`, `config/course_config.json`, and `Common_Inputs_MD/` in the connected GitHub repo, plus my attached Final Synopsis. Follow the Full-Thesis-First Coherence Protocol in Web Mode (no terminal): (1) auto-extract all learner, guide, objective, and methodology details from my synopsis and list only any missing fields (like city), (2) synthesize the coherent end-to-end Chapters 1–5 Master Thesis plan (and for a literature study: verified APA 7th corpus + Appendix A matrix; for a data-based study: Appendix A questionnaire/schema, dataset generation/analysis plan, and Chapter 4 statistical results), (3) extract Chapter 1 (`1.1–1.8`) with Chapter-1-only References and strictly audit & correct it in a loop until there is 100% 1-to-1 citation parity, verified DOIs/authors/years, accurate claim-to-source attribution, and strict APA 7th alphabetical order, and (4) output my ready-to-send Phase 1 Guide Email + audited standalone Chapter 1 first, followed by the complete `md_to_docx.py`-formatted Markdown for Chapters 2–5, Executive Summary, References, and Appendices."*
+3. *(Optional Word export)* Save Gemini's full Markdown output to `Drafts/Master_Thesis_Full.md` locally and compile straight into the official CDOE Word template (automatically filtering Chapter-1-only references and running strict citation audit):
    ```bash
    pip install -r requirements.txt
-   python scripts/md_to_docx.py --input Drafts/Master_Thesis_Full.md --chapter1-only --name "Your Name" --guid "GUOLPG24XXXX" --title "Your Thesis Title" --guide "Guide Name" --specialisation "Finance" --city "Your City"
-   python scripts/md_to_docx.py --input Drafts/Master_Thesis_Full.md --name "Your Name" --guid "GUOLPG24XXXX" --title "Your Thesis Title" --guide "Guide Name" --specialisation "Finance" --city "Your City"
+   python scripts/md_to_docx.py --input Drafts/Master_Thesis_Full.md --chapter1-only --strict-citations --name "Your Name" --guid "GUOLPG24XXXX" --title "Your Thesis Title" --guide "Guide Name" --specialisation "Finance" --city "Your City"
+   python scripts/md_to_docx.py --input Drafts/Master_Thesis_Full.md --strict-citations --name "Your Name" --guid "GUOLPG24XXXX" --title "Your Thesis Title" --guide "Guide Name" --specialisation "Finance" --city "Your City"
    ```
 
 ### Option 2: Local AI Coding Agent (Antigravity, Claude Code, Codex, Cursor, Copilot)
@@ -30,7 +30,7 @@ No local coding setup needed to draft!
    ```
 
 > **One-Line Local Agent Prompt:**  
-> *"Read `AGENTS.md` and `THESIS_GUIDE.md`. Extract my approved synopsis from `Synopsis/`, ask me ONLY for any missing details, synthesize the coherent end-to-end Chapters 1–5 plan (including data generation/analysis or verified literature corpus), generate my custom `THESIS_EXECUTION_PLAN.md`, and build both my Phase 1 `Chapter1.docx` (with guide email) and full `MasterThesis.docx`."*
+> *"Read `AGENTS.md` and `THESIS_GUIDE.md`. Extract my approved synopsis from `Synopsis/`, ask me ONLY for any missing details, synthesize the coherent end-to-end Chapters 1–5 plan (including data generation/analysis or verified literature corpus), generate my custom `THESIS_EXECUTION_PLAN.md`, extract Chapter 1 and run the strict citation audit-and-correction loop (`--strict-citations`), and build both my Phase 1 `Chapter1.docx` (with guide email) and full `MasterThesis.docx`."*
 
 ---
 
