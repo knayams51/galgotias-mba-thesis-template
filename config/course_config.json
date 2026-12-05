@@ -1,0 +1,59 @@
+{
+  "institution": "Centre for Distance and Online Education (CDOE), Galgotias University",
+  "campus": "Galgotias University, Greater Noida, Uttar Pradesh",
+  "programme": "Master of Business Administration (Online)",
+  "semester": "Semester IV",
+  "credits": 3,
+  "batch": "Jan 2024–2025",
+  "report_month_year": "December 2026",
+  "contacts": {
+    "course_coordinator_name": "Dr. Diksha Dubey",
+    "course_coordinator_email": "diksha.dubey@galgotiasonline.edu.in",
+    "lms_support_email": "support.cdoe@galgotiasonline.edu.in"
+  },
+  "email_protocol": {
+    "final_subject_template": "Master Thesis Final – {guid} – {full_name}",
+    "pending_synopsis_subject_template": "Master Thesis Initial – {guid} – {full_name}",
+    "escalation_working_days": 3
+  },
+  "milestones": {
+    "orientation_date": "2026-11-29",
+    "phase_1_chapter_1_deadline": "2026-12-05",
+    "phase_2_chapters_2_3_tool_deadline": "2026-12-12",
+    "phase_3_chapter_4_deadline": "2026-12-19",
+    "phase_4_chapter_5_complete_draft_deadline": "2026-12-26",
+    "phase_5_certificate_plagiarism_deadline": "2026-12-26",
+    "phase_5_lms_upload_opens": "2026-12-25T00:00:00",
+    "phase_5_final_lms_deadline": "2026-12-27T23:59:00",
+    "phase_5_moodle_card_fallback_due": "2026-12-31T00:00:00",
+    "phase_6_viva_start_date": "2027-01-11"
+  },
+  "formatting_and_rules": {
+    "filename_pattern": "{guid}_{clean_full_name}_MasterThesis",
+    "font_family": "Times New Roman",
+    "font_size_pt": 12,
+    "line_spacing": 1.5,
+    "paper_size": "A4",
+    "margins_inches": 1.0,
+    "page_budget_min": 35,
+    "page_budget_max": 50,
+    "word_budget_min": 10000,
+    "word_budget_max": 14000,
+    "executive_summary_words_min": 300,
+    "executive_summary_words_max": 500,
+    "min_credible_sources": 15,
+    "citation_style": "APA 7th Edition",
+    "max_plagiarism_percent": 15.0,
+    "viva_max_minutes": 10,
+    "viva_max_slides": 10,
+    "assessment": {
+      "cie_max": 50,
+      "cie_weight": 0.3,
+      "cie_min_pass": 15,
+      "see_max": 50,
+      "see_weight": 0.7,
+      "see_min_pass": 15,
+      "overall_min_pass": 40
+    }
+  }
+}

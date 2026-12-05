@@ -1,0 +1,107 @@
+{
+  "study_title": "Example: Impact of Digital Payment Adoption on Customer Satisfaction Among Urban Consumers",
+  "target_sample_size": 180,
+  "random_seed": 42,
+  "demographics": [
+    {
+      "name": "Gender",
+      "categories": ["Male", "Female", "Prefer not to say"],
+      "weights": [0.54, 0.44, 0.02]
+    },
+    {
+      "name": "Age_Group",
+      "categories": ["21–30", "31–40", "41–50", "Above 50"],
+      "weights": [0.42, 0.33, 0.17, 0.08]
+    },
+    {
+      "name": "Monthly_Income",
+      "categories": ["Below ₹30,000", "₹30,001–₹60,000", "₹60,001–₹1,00,000", "Above ₹1,00,000"],
+      "weights": [0.22, 0.36, 0.27, 0.15]
+    },
+    {
+      "name": "Usage_Frequency",
+      "categories": ["Daily", "Weekly", "Monthly / Occasional"],
+      "weights": [0.58, 0.30, 0.12]
+    }
+  ],
+  "constructs": [
+    {
+      "code": "PEU",
+      "name": "Perceived Ease of Use",
+      "role": "independent",
+      "items": 4,
+      "mean_target": 3.85,
+      "sd_target": 0.72,
+      "factor_loading": 0.78,
+      "item_prompts": [
+        "Digital payment interfaces are intuitive and easy to navigate.",
+        "Completing routine transactions takes minimal cognitive effort.",
+        "Onboarding and KYC steps are clear and easy to learn.",
+        "Error messages and payment confirmations are easy to understand."
+      ]
+    },
+    {
+      "code": "PTS",
+      "name": "Perceived Trust and Security",
+      "role": "independent",
+      "items": 4,
+      "mean_target": 3.60,
+      "sd_target": 0.80,
+      "factor_loading": 0.76,
+      "item_prompts": [
+        "Two-factor authentication protects my account effectively.",
+        "Transaction settlement status is transparent and reliable.",
+        "Dispute resolution mechanisms feel trustworthy when errors occur.",
+        "Personal financial data appears securely handled by the platform."
+      ]
+    },
+    {
+      "code": "CS",
+      "name": "Customer Satisfaction",
+      "role": "dependent",
+      "items": 4,
+      "mean_target": 3.78,
+      "sd_target": 0.75,
+      "factor_loading": 0.80,
+      "beta_from": {
+        "PEU": 0.42,
+        "PTS": 0.45
+      },
+      "group_shift": {
+        "column": "Usage_Frequency",
+        "Daily": 0.35,
+        "Weekly": 0.05,
+        "Monthly / Occasional": -0.40
+      },
+      "item_prompts": [
+        "Overall, I am satisfied with my primary digital payment service.",
+        "The service consistently meets my day-to-day payment expectations.",
+        "I prefer digital payments over cash for routine purchases.",
+        "I intend to continue using this platform over the next year."
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H01",
+      "statement": "There is no significant relationship between Perceived Ease of Use and Customer Satisfaction.",
+      "test": "pearson",
+      "x": "PEU_Mean",
+      "y": "CS_Mean"
+    },
+    {
+      "id": "H02",
+      "statement": "There is no significant difference in Customer Satisfaction across Usage Frequency groups.",
+      "test": "anova",
+      "group_col": "Usage_Frequency",
+      "target_col": "CS_Mean"
+    },
+    {
+      "id": "H03",
+      "statement": "Perceived Ease of Use and Perceived Trust and Security do not significantly predict Customer Satisfaction.",
+      "test": "regression",
+      "predictors": ["PEU_Mean", "PTS_Mean"],
+      "target": "CS_Mean"
+    }
+  ]
+}

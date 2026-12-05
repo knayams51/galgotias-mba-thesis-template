@@ -1,0 +1,33 @@
+{
+  "study_title": "Example: Impact of Capital Structure and Profitability on Firm Value in Nifty-50 Non-Financial Companies",
+  "mode": "panel_benchmark",
+  "random_seed": 42,
+  "entities": [
+    "Firm A (IT Services)", "Firm B (FMCG)", "Firm C (Pharma)", "Firm D (Auto)",
+    "Firm E (Energy)", "Firm F (Telecom)", "Firm G (Metals)", "Firm H (Cement)",
+    "Firm I (Consumer Durables)", "Firm J (Capital Goods)"
+  ],
+  "years": [2020, 2021, 2022, 2023, 2024, 2025],
+  "variables": [
+    {"name": "Debt_to_Equity", "role": "independent", "min": 0.10, "max": 1.85, "mean": 0.65, "sd": 0.35},
+    {"name": "ROA_Pct", "role": "independent", "min": 2.0, "max": 24.0, "mean": 11.5, "sd": 4.2},
+    {"name": "Revenue_Growth_Pct", "role": "control", "min": -5.0, "max": 28.0, "mean": 10.8, "sd": 5.5},
+    {"name": "Tobins_Q", "role": "dependent", "base": 1.35, "noise_sd": 0.38, "beta_from": {"Debt_to_Equity": -0.45, "ROA_Pct": 0.14, "Revenue_Growth_Pct": 0.04}}
+  ],
+  "hypotheses": [
+    {
+      "id": "H01",
+      "statement": "Debt-to-Equity ratio has no significant association with Firm Value (Tobin's Q).",
+      "test": "pearson",
+      "x": "Debt_to_Equity",
+      "y": "Tobins_Q"
+    },
+    {
+      "id": "H02",
+      "statement": "Debt-to-Equity, Return on Assets (ROA), and Revenue Growth do not jointly predict Firm Value (Tobin's Q).",
+      "test": "regression",
+      "predictors": ["Debt_to_Equity", "ROA_Pct", "Revenue_Growth_Pct"],
+      "target": "Tobins_Q"
+    }
+  ]
+}

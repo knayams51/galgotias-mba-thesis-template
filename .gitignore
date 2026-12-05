@@ -1,0 +1,15 @@
+# Microsoft Office temporary lock files
+~$*
+*.tmp
+
+# OS metadata files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Python environments & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
