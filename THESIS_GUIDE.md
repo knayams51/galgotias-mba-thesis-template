@@ -4,9 +4,27 @@ This document is the canonical workflow and technical playbook for preparing a *
 
 ---
 
-## 0. Intake Protocol: Start From Only the Synopsis
+## 0. Execution Modes & Synopsis-Only Intake
 
-When a learner opens this repository and drops their approved Semester 3 Synopsis (`.docx` or `.pdf`) into [`Synopsis/`](Synopsis/):
+This repository supports **two seamless execution modes** starting from **only the learner's Final Approved Synopsis** (`.docx` or `.pdf`):
+
+- **Mode A — Local Coding Agent (Shell Available: Antigravity, Claude Code, Codex, Cursor, Copilot):**
+  Drop the synopsis into [`Synopsis/`](Synopsis/), run `scripts/*.py` directly, and generate `.csv`, `.png`, and formatted `.docx` files locally.
+- **Mode B — Gemini Tasks / Web Chat (GitHub Repo Context + Uploaded Synopsis, No Local Terminal):**
+  Read [`config/course_config.json`](config/course_config.json), [`Common_Inputs_MD/`](Common_Inputs_MD/), [`config/`](config/) schemas, and the uploaded Synopsis directly—**do not stop or fail because no local shell is attached**. Produce complete, `scripts/md_to_docx.py`-compatible Markdown (plus sandbox Python/CSV calculations where available) that the learner can submit directly or convert into official CDOE Word `.docx` files locally in one command (`python scripts/md_to_docx.py --input Drafts/Master_Thesis_Full.md`).
+
+### 0.1 Full-Thesis-First Coherence Protocol (Even When Asked for "Chapter 1")
+
+Whenever the learner asks for **Chapter 1** (or asks to prepare the thesis end-to-end from their Synopsis):
+
+1. **Synthesize the Full End-to-End Architecture First:** Before drafting Chapter 1 (`1.1–1.8`), design and lock the coherent end-to-end Chapters 1–5 blueprint so every objective, research question/hypothesis, scope boundary, and chapter summary in Chapter 1 matches Chapters 2–5 exactly:
+   - **Literature-Based Track:** Build and verify the `25–35` scholarly + `5–8` regulatory corpus (using live search / DOI verification; never invent references), `Appendix A` Evidence Extraction Matrix, thematic Chapter 2 (`2.2.1–2.2.k`), Chapter 3 PRISMA-adapted methodology, Chapter 4 corpus synthesis & tables, Chapter 5 findings/recommendations, and APA 7th references.
+   - **Data-Based Track (Primary Survey / Secondary Empirical / Consulting):** Design the objective-mapped Questionnaire or Secondary Variable Schema (`Appendix A`), ingest raw data or generate/calculate a synopsis-aligned dataset (`Data/processed/` locally, or sandbox Python / deterministic structured tables in Gemini web mode), run reliability (`Cronbach's alpha`), descriptives, correlations, ANOVA/t-test/Chi-square/OLS regression for Chapter 4, and align Chapter 5 findings and recommendations directly to those computed numbers.
+2. **Deliver Both Phase 1 (Chapter 1) and the Full Master Draft:**
+   - **In Mode A (Local Agent):** Produce **both** `<GUID>_<Name>_Chapter1.docx` (standalone Phase 1 deliverable + `Drafts/Guide_Email_Phase1.md`) **and** `<GUID>_<Name>_MasterThesis.docx` (complete Chapters 1–5 working draft) plus `Drafts/Master_Thesis_Full.md`.
+   - **In Mode B (Gemini Tasks / Web Chat):** Output using the exact top-level headings `# EXECUTIVE SUMMARY`, `# CHAPTER 1: INTRODUCTION`, `# CHAPTER 2: LITERATURE REVIEW`, `# CHAPTER 3: RESEARCH METHODOLOGY`, `# CHAPTER 4: DATA ANALYSIS AND RESULTS`, `# CHAPTER 5: FINDINGS, CONCLUSION AND RECOMMENDATIONS`, `# REFERENCES`, and `# APPENDICES` so `scripts/md_to_docx.py` can compile it cleanly. Start immediately with **(a) Extracted Intake Profile & Any Missing Personal Fields** (using `[City]` etc. as non-blocking placeholders), **(b) Ready-to-Send Phase 1 Guide Email**, **(c) Standalone Chapter 1 (`1.1–1.8` + Chapter 1 References)**, and **(d) Complete Chapters 2–5 + Executive Summary + Full References + Appendix A** (if chat output limits prevent emitting all 10,000–14,000 words in one message, emit `(a)–(c)` + full Chapters 2–5 blueprint in Message 1, and label `"Continue Part 2 (Chapters 2–3 & Appendix A)"` / `"Continue Part 3 (Chapters 4–5, Executive Summary & References)"` cleanly with zero truncation).
+
+### 0.2 Intake Steps (Extract First, Ask Only Missing Fields)
 
 1. **Read Shared University Baselines (Read-Only):**
    - [`config/course_config.json`](config/course_config.json) — Batch, dates, deadlines, formatting rules, CIE/SEE weights.
@@ -14,25 +32,24 @@ When a learner opens this repository and drops their approved Semester 3 Synopsi
    - [`Common_Inputs_MD/Master_Thesis_Report_Template.md`](Common_Inputs_MD/Master_Thesis_Report_Template.md) — Exact 9 template rules, prelims, chapter skeleton, and tables.
    - [`Common_Inputs_MD/Faculty_Guide_Directory.md`](Common_Inputs_MD/Faculty_Guide_Directory.md) — 20 CDOE faculty guide email IDs and mandatory email subject convention.
 
-2. **Run Synopsis Extraction:**
-   ```bash
-   python scripts/extract_synopsis.py
-   ```
-   This parses the file inside `Synopsis/`, detects metadata, objectives, research questions/hypotheses, methodology, and candidate thesis track, looks up the Faculty Guide's email in `Faculty_Guide_Directory.md`, and generates:
-   - `Drafts/synopsis_extracted.md`
-   - `config/student_profile.json`
+2. **Extract Synopsis Metadata:**
+   - *Mode A (Terminal):* Run `python scripts/extract_synopsis.py` on [`Synopsis/`](Synopsis/) to populate `Drafts/synopsis_extracted.md` and `config/student_profile.json`.
+   - *Mode B (Web/Gemini):* Parse the uploaded Synopsis directly to extract Full Name, GUID, Specialisation, Title, Guide Name (match email in `Faculty_Guide_Directory.md`), Objectives, RQs/Hypotheses, and Methodology Track.
 
-3. **Ask ONLY Missing Fields (Single Concise Intake Prompt):**
-   Inspect `config/student_profile.json`. **Never re-ask anything already found in the synopsis.** Prompt the learner once only for missing items, typically:
+3. **Ask ONLY Missing Fields (Single Concise Intake Prompt — Never Block One-Shot Synthesis):**
+   Never re-ask anything already found in the synopsis. List or ask only genuinely missing items:
    - `city` (for the Declaration signature block, e.g., `New Delhi`, `Bengaluru`, `Ranchi`)
    - `guide_name` / `guide_email` (only if absent from the synopsis and unmatched in `Faculty_Guide_Directory.md`)
    - `thesis_track` confirmation (`literature_based`, `primary_survey`, `secondary_empirical`, or `organisational_consulting`)
-   - **If Data-Based (`primary_survey` / `secondary_empirical` / `organisational_consulting`):** Ask whether the learner already has a raw dataset to place in `Data/raw/` or wants to generate a synopsis-aligned dataset via `scripts/generate_survey_data.py` / `scripts/generate_secondary_data.py` (with target sample size / firms / period).
+   - **If Data-Based:** Ask whether the learner has raw data (`Data/raw/`) or wants a synopsis-aligned dataset generated via `scripts/generate_survey_data.py` / `scripts/generate_secondary_data.py` (when running in Gemini one-shot mode, proceed immediately with a synopsis-aligned schema/dataset and flag it for learner review).
 
-4. **Generate Custom Execution Plan:**
-   Create a personalized `THESIS_EXECUTION_PLAN.md` in the repo root anchored to `config/course_config.json` dates and the learner's confirmed track, and initialize the working `.docx` via:
+4. **Generate Execution Plan & Word File (Mode A / Post-Gemini Local Conversion):**
+   Create `THESIS_EXECUTION_PLAN.md` anchored to `config/course_config.json`, then run:
    ```bash
    python scripts/init_thesis_docx.py
+   # Or, if compiling from Gemini/Markdown output:
+   python scripts/md_to_docx.py --input Drafts/Master_Thesis_Full.md --chapter1-only
+   python scripts/md_to_docx.py --input Drafts/Master_Thesis_Full.md
    ```
 
 ---

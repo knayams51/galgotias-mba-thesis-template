@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import docx
+from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import clean_name_for_filename, get_repo_root, load_json  # noqa: E402
@@ -124,22 +125,24 @@ def initialize_docx(
     sanitize_certificate_table(doc)
 
     if chapter1_only:
-        # Retain Cover Page + Chapter 1 + References heading only for Phase 1 guide submission
+        # Retain Cover Page + Chapter 1 + References only for Phase 1 guide submission
         body = doc.element.body
-        children = list(body)
-        keep_from_ch1 = False
-        remove_rest = False
-        for el in children:
+        skip = False
+        for el in list(body):
+            if el.tag.endswith("sectPr"):
+                continue
             txt = "".join(el.itertext()).strip()
             if txt.startswith("DECLARATION"):
-                keep_from_ch1 = True
-                continue
-            if txt.startswith("CHAPTER 1: INTRODUCTION"):
-                keep_from_ch1 = False
-                continue
-            if txt.startswith("CHAPTER 2: LITERATURE REVIEW"):
-                remove_rest = True
-            if keep_from_ch1 or (remove_rest and not el.tag.endswith("sectPr")):
+                skip = True
+            elif txt.startswith("CHAPTER 1: INTRODUCTION"):
+                skip = False
+            elif txt.startswith("CHAPTER 2: LITERATURE REVIEW"):
+                skip = True
+            elif txt.startswith("REFERENCES"):
+                skip = False
+            elif txt.startswith("APPENDICES"):
+                skip = True
+            if skip and "sectPr" not in etree.tostring(el, encoding="unicode"):
                 body.remove(el)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -6,18 +6,31 @@ You only need **one starting input**: **your approved Semester 3 Final Synopsis*
 
 ---
 
-## Quick Start (3 Steps)
+## Quick Start (Two Ways to Use)
 
+### Option 1: Gemini Tasks / Web Chat (GitHub Repo Context + Synopsis Upload)
+No local coding setup needed to draft!
+1. In **Gemini**, connect **`knayams51/galgotias-mba-thesis-template`** as GitHub context and attach **only your approved Final Synopsis** (`.docx` or `.pdf`).
+2. Paste this **Gemini Tasks Starter Prompt**:
+   > *"Read `AGENTS.md`, `THESIS_GUIDE.md`, `config/course_config.json`, and `Common_Inputs_MD/` in the connected GitHub repo, plus my attached Final Synopsis. Follow the Full-Thesis-First Coherence Protocol in Web Mode (no terminal): (1) auto-extract all learner, guide, objective, and methodology details from my synopsis and list only any missing fields (like city), (2) synthesize the coherent end-to-end Chapters 1–5 Master Thesis plan (and for a literature study: verified APA 7th corpus + Appendix A matrix; for a data-based study: Appendix A questionnaire/schema, dataset generation/analysis plan, and Chapter 4 statistical results), and (3) output my ready-to-send Phase 1 Guide Email + standalone Chapter 1 (`1.1–1.8` + Chapter 1 References) first, followed by the complete `md_to_docx.py`-formatted Markdown for Chapters 2–5, Executive Summary, References, and Appendices."*
+3. *(Optional Word export)* Save Gemini's full Markdown output to `Drafts/Master_Thesis_Full.md` locally and compile straight into the official CDOE Word template:
+   ```bash
+   pip install -r requirements.txt
+   python scripts/md_to_docx.py --input Drafts/Master_Thesis_Full.md --chapter1-only --name "Your Name" --guid "GUOLPG24XXXX" --title "Your Thesis Title" --guide "Guide Name" --specialisation "Finance" --city "Your City"
+   python scripts/md_to_docx.py --input Drafts/Master_Thesis_Full.md --name "Your Name" --guid "GUOLPG24XXXX" --title "Your Thesis Title" --guide "Guide Name" --specialisation "Finance" --city "Your City"
+   ```
+
+### Option 2: Local AI Coding Agent (Antigravity, Claude Code, Codex, Cursor, Copilot)
 1. **Create your own repository** from this template (click **Use this template** on GitHub -> **Create a new repository**, or clone it locally).
 2. **Drop your Final Synopsis** (`.docx` or `.pdf`) into [`Synopsis/`](Synopsis/). *Nothing else is required to start.*
-3. **Install dependencies & run intake** (or open this folder in your AI coding assistant—Antigravity, Claude Code, Codex, Cursor, or GitHub Copilot—and paste the starter prompt below):
+3. **Install dependencies & run intake** (or paste the starter prompt below in your AI coding agent):
    ```bash
    pip install -r requirements.txt
    python scripts/extract_synopsis.py
    ```
 
-### One-Line Starter Prompt for Any AI Assistant
-> *"Read `AGENTS.md` and `THESIS_GUIDE.md`. Extract my approved synopsis from `Synopsis/`, ask me ONLY for any missing details (such as city or data-track preference), generate my custom `THESIS_EXECUTION_PLAN.md`, initialize my Word thesis file from the official template, and guide me phase-by-phase through submission and viva prep."*
+> **One-Line Local Agent Prompt:**  
+> *"Read `AGENTS.md` and `THESIS_GUIDE.md`. Extract my approved synopsis from `Synopsis/`, ask me ONLY for any missing details, synthesize the coherent end-to-end Chapters 1–5 plan (including data generation/analysis or verified literature corpus), generate my custom `THESIS_EXECUTION_PLAN.md`, and build both my Phase 1 `Chapter1.docx` (with guide email) and full `MasterThesis.docx`."*
 
 ---
 
@@ -75,6 +88,7 @@ The workflow adapts automatically to whatever methodology your approved Synopsis
 | --- | --- | --- |
 | `scripts/extract_synopsis.py` | Parse `.docx`/`.pdf` synopsis, match guide email, detect track | `python scripts/extract_synopsis.py` |
 | `scripts/init_thesis_docx.py` | Initialize `GUID_FullName_MasterThesis.docx` from official template | `python scripts/init_thesis_docx.py` |
+| `scripts/md_to_docx.py` | Compile Gemini/Markdown draft into official CDOE `.docx` template | `python scripts/md_to_docx.py --input Drafts/Master_Thesis_Full.md` |
 | `scripts/generate_survey_data.py` | Generate realistic Likert + demographic dataset from schema | `python scripts/generate_survey_data.py --schema config/survey_schema.json` |
 | `scripts/generate_secondary_data.py` | Fetch World Bank data, normalize raw CSV, or generate panel dataset | `python scripts/generate_secondary_data.py --schema config/secondary_schema.json` |
 | `scripts/analyze_data.py` | Compute Cronbach's alpha, descriptives, correlations, ANOVA, t-test, OLS | `python scripts/analyze_data.py --input Data/processed/survey_responses.csv --schema config/survey_schema.json` |

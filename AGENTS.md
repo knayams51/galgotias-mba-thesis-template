@@ -4,10 +4,14 @@ Read [`THESIS_GUIDE.md`](THESIS_GUIDE.md) in full before starting any thesis tas
 
 ## Core Operating Rules
 
-1. **Single-Input Intake (Synopsis Only):**
-   - Look inside [`Synopsis/`](Synopsis/) for the learner's `.docx` or `.pdf` synopsis.
-   - Run `python scripts/extract_synopsis.py` first to populate `config/student_profile.json` and `Drafts/synopsis_extracted.md`.
-   - **Only ask the learner for fields genuinely missing** from `config/student_profile.json` (e.g., `city` for declarations, `guide_email` if unmatched in [`Common_Inputs_MD/Faculty_Guide_Directory.md`](Common_Inputs_MD/Faculty_Guide_Directory.md), weekly slot, and data-track choice if the synopsis proposes an empirical/survey study). Never ask the learner to re-type details already present in their synopsis.
+1. **Single-Input Intake & Mode Detection (Local Agent OR Gemini Web/Tasks):**
+   - **With local terminal:** Look inside [`Synopsis/`](Synopsis/) and run `python scripts/extract_synopsis.py` first to populate `config/student_profile.json` and `Drafts/synopsis_extracted.md`.
+   - **Without terminal (Gemini Tasks / GitHub Repo Context + Uploaded Synopsis):** Read `Common_Inputs_MD/`, `config/course_config.json`, `config/*.example.json`, and the uploaded Synopsis directly; never block waiting for CLI execution.
+   - **Ask ONLY missing fields** (e.g., `city`, `guide_email` if unmatched in [`Common_Inputs_MD/Faculty_Guide_Directory.md`](Common_Inputs_MD/Faculty_Guide_Directory.md), or data source preference). In one-shot Gemini Tasks, proceed immediately with `[City]` placeholders and list missing items at the top.
+
+2. **Full-Thesis-First Coherence Synthesis (Even When Asked for "Chapter 1"):**
+   - Whenever asked for Phase 1 / Chapter 1, synthesize the coherent end-to-end Chapters 1–5 architecture first (corpus & `Appendix A` for literature studies; questionnaire/schema, dataset, statistical outputs & `Appendix A` for data-based studies; plus Chapters 2–5 and APA 7th references) so Chapter 1 locks cleanly with Chapters 2–5.
+   - Deliver **both** the standalone **Chapter 1 + ready-to-send Phase 1 guide email** and the **full Chapters 1–5 Master Draft** (in local `.docx` via `scripts/init_thesis_docx.py` / `scripts/md_to_docx.py` when shell is present, or clean `md_to_docx.py`-compatible Markdown in Gemini web chat).
 
 2. **Immutable Shared Baselines:**
    - Never modify files under `Common_Inputs/` or `Common_Inputs_MD/`.
